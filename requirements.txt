@@ -1,0 +1,5 @@
+fastmcp
+fastapi
+uvicorn
+scalekit-sdk-python
+tavily-python
