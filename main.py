@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from calcmcp import mcp as calc_mcp_server
+from searchmcp import mcp as search_mcp_server
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 from auth import AuthMiddleware
@@ -48,7 +48,7 @@ class OAuthProtectedResourceMetadata:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with calc_mcp_server.session_manager.run():
+    async with search_mcp_server.session_manager.run():
         yield
 
 
@@ -72,7 +72,7 @@ async def get_oauth_protected_resource():
     return JSONResponse(oauth_resource_metadata.to_dict())
 
 
-app.mount("/", calc_mcp_server.streamable_http_app())
+app.mount("/", search_mcp_server.streamable_http_app())
 
 
 if __name__ == "__main__":
