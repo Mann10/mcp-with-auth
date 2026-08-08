@@ -4,6 +4,10 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that ex
 
 The server implements the **MCP OAuth 2.0 protected resource metadata** flow, so any standards-compliant MCP client can discover the authorization server and requested scopes before calling the tools.
 
+## Demo
+
+[Watch the demo video](https://drive.google.com/file/d/1O2fF0EOysw1TgeWMxEu6FPlJOQ9UKLUr/view)
+
 ## Features
 
 - **MCP `search` tool** — web search via Tavily with configurable result limits.
